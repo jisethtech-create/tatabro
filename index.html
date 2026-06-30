@@ -49,39 +49,7 @@
     -->
 
     <!-- ========== NAVEGACIÓN ========== -->
-     <!-- ========== BANNER DE DESCUENTO ========== -->
-<!--
-  Este banner aparece automáticamente cuando
-  alguien llega por un QR con código de descuento
-  También se puede activar manualmente
-  JavaScript lo controla en main.js
--->
-<div class="descuento-banner" id="descuentoBanner">
-
-  <div class="descuento-content">
-
-    <span class="descuento-emoji">🏈</span>
-
-    <div class="descuento-texto">
-      <strong id="descuentoTitulo">¡Oferta especial para ti!</strong>
-      <span id="descuentoMensaje">Usa el código y obtén tu descuento exclusivo</span>
-    </div>
-
-    <div class="descuento-codigo-wrapper">
-      <span class="descuento-label">Tu código:</span>
-      <!-- 
-        El código se rellena automáticamente
-        con JavaScript según la URL del QR
-      -->
-      <span class="descuento-codigo" id="descuentoCodigo">TATABRO10</span>
-    </div>
-
-    <!-- Botón para cerrar el banner -->
-    <button class="descuento-cerrar" id="descuentoCerrar" aria-label="Cerrar">✕</button>
-
-  </div>
-
-</div>
+     
 <nav id="navbar">
 
   <!-- Logo de la empresa -->
@@ -246,82 +214,90 @@
   <!-- Cuadrícula de productos -->
   <div class="products-grid">
 
-    <!-- TARJETA 1 -->
-    <div class="product-card" data-category="uniformes">
-      <div class="product-image">
-        <!-- Imagen del producto - se agrega en Fase 3 -->
-        <span class="product-icon">🏈</span>
-      </div>
-      <div class="product-info">
-        <span class="product-category">Uniformes</span>
-        <h3>Uniforme completo</h3>
-        <p>Jersey y pantalón personalizados con los colores 
-        y logo de tu equipo. Promedio de vida: 2 años.</p>
-        <a href="#contact" class="btn btn-primary">Cotizar</a>
-      </div>
-    </div>
+   <!-- TARJETA 1 -->
+<div class="product-card" data-category="uniformes">
+  <div class="product-image">
+    <img src="img/productos/mauroMor.jpeg" alt="Detalle de bordado de número en uniforme Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Uniformes</span>
+    <h3>Uniforme completo</h3>
+    <p>Jersey y pantalón personalizados con los colores 
+    y logo de tu equipo. Promedio de vida: 2 años.</p>
+    <a href="#contact" class="btn btn-primary">Cotizar</a>
+  </div>
+</div>
 
-    <!-- TARJETA 2 -->
-    <div class="product-card" data-category="uniformes">
-      <div class="product-image">
-        <span class="product-icon">👕</span>
-      </div>
-      <div class="product-info">
-        <span class="product-category">Uniformes</span>
-        <h3>Jersey personalizado</h3>
-        <p>Jersey individual con nombre, número y colores 
-        del equipo. Telas de alta resistencia.</p>
-        <a href="#contact" class="btn btn-primary">Cotizar</a>
-      </div>
-    </div>
+<!-- TARJETA 2 -->
+<div class="product-card" data-category="uniformes">
+  <div class="product-image">
+    <img src="img/productos/alejBlanc.jpeg" alt="Detalle de bordado en jersey Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Uniformes</span>
+    <h3>Jersey personalizado</h3>
+    <p>Jersey individual con nombre, número y colores 
+    del equipo. Telas de alta resistencia.</p>
+    <a href="#contact" class="btn btn-primary">Cotizar</a>
+  </div>
+</div>
 
-    <!-- TARJETA 3 -->
-    <div class="product-card" data-category="fans">
-      <div class="product-image">
-        <span class="product-icon">🧢</span>
-      </div>
-      <div class="product-info">
-        <span class="product-category">Ropa para fans</span>
-        <h3>Camiseta de fan</h3>
-        <p>Apoya a tu equipo favorito con camisetas 
-        oficiales de alta calidad.</p>
-        <a href="#contact" class="btn btn-primary">Cotizar</a>
-      </div>
-    </div>
+<!-- TARJETA 3 -->
+<div class="product-card" data-category="fans">
+  <div class="product-image">
+    <img src="img/productos/alejNegr.jpeg" alt="Detalle de bordado en camiseta Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Ropa para fans</span>
+    <h3>Camiseta de fan</h3>
+    <p>Apoya a tu equipo favorito con camisetas 
+    oficiales de alta calidad.</p>
+    <a href="#contact" class="btn btn-primary">Cotizar</a>
+  </div>
+</div>
 
     <!-- TARJETA 4 -->
-    <div class="product-card" data-category="accesorios">
-      <div class="product-image">
-        <span class="product-icon">🎒</span>
-      </div>
-      <div class="product-info">
-        <span class="product-category">Accesorios</span>
-        <h3>Tula para casco</h3>
-        <p>Bolso resistente y acolchado diseñado 
-        especialmente para transportar y proteger tu casco.</p>
-        <a href="#contact" class="btn btn-primary">Cotizar</a>
-      </div>
-    </div>
+<div class="product-card" data-category="accesorios">
+  <div class="product-image">
+    <img src="img/productos/fundaCasc.jpeg" alt="Detalle de bolsa para casco Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Accesorios</span>
+    <h3>Tula para casco</h3>
+    <p>Bolso resistente y acolchado diseñado 
+    especialmente para transportar y proteger tu casco.</p>
+    <a href="#contact" class="btn btn-primary">Cotizar</a>
+  </div>
+</div>
 
-    <!-- TARJETA 5 -->
-    <div class="product-card" data-category="accesorios">
-      <div class="product-image">
-        <span class="product-icon">🔑</span>
-      </div>
-      <div class="product-info">
-        <span class="product-category">Accesorios</span>
-        <h3>Parches personalizados</h3>
-        <p>Parches bordados con el logo o nombre 
-        de tu equipo. Perfectos para uniformes y ropa.</p>
-        <a href="#contact" class="btn btn-primary">Cotizar</a>
-      </div>
-    </div>
+<!-- TARJETA 5 -->
+<div class="product-card" data-category="accesorios">
+  <div class="product-image">
+    <img src="img/productos/parch.jpeg" alt="Detalle de parche bordado Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Accesorios</span>
+    <h3>Parches personalizados</h3>
+    <p>Parches bordados con el logo o nombre 
+    de tu equipo. Perfectos para uniformes y ropa.</p>
+    <a href="#contact" class="btn btn-primary">Cotizar</a>
+  </div>
+</div>
 
-    <!-- 
-      TARJETA FUTURA
-      Cuando agregues nuevos productos, simplemente copias
-      una tarjeta y cambias el contenido
-    -->
+   <!-- TARJETA 6 -->
+<div class="product-card product-coming-soon" data-category="accesorios">
+  <div class="product-image">
+    <img src="img/productos/llavero.jpeg" alt="Llavero personalizado Tatabro">
+  </div>
+  <div class="product-info">
+    <span class="product-category">Próximamente</span>
+    <h3>Llaveros personalizados</h3>
+    <p>Llaveros con el logo de tu equipo. 
+    Muy pronto disponibles.</p>
+    <a href="#contact" class="btn btn-secondary">Notificarme</a>
+  </div>
+</div>
+  
     <div class="product-card product-coming-soon" data-category="accesorios">
       <div class="product-image">
         <span class="product-icon">✨</span>
@@ -539,13 +515,12 @@
       <div class="footer-social">
         <a href="#" aria-label="Instagram">📸</a>
         <a href="#" aria-label="Facebook">👥</a>
-        <a href="#" aria-label="WhatsApp">💬</a>
+        <!--a href="#" aria-label="WhatsApp">💬</a>
       </div>
     </div>
 
   </div>
 
-  <!-- 
     Línea de copyright
     El © es el símbolo de copyright en HTML
   -->
