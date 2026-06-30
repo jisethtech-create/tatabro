@@ -1,0 +1,1111 @@
+/*
+  ARCHIVO: styles.css
+  DESCRIPCIÓN: Estilos visuales de Tatabro
+  AUTORA: [tu nombre]
+  
+  TABLA DE CONTENIDOS:
+  1. Fuentes e importaciones
+  2. Variables de marca (colores, tipografía)
+  3. Reset y estilos base
+  4. Componentes reutilizables (botones, headers)
+  5. Navegación
+  6. Hero
+  7. Quiénes somos
+  8. Productos
+  9. Proceso
+  10. Clientes
+  11. Contacto
+  12. Footer
+  13. Responsivo (celulares y tablets)
+*/
+
+/* ============================================
+   1. FUENTES
+   Importamos desde Google Fonts - gratis
+   Oswald: fuerte y deportiva para títulos
+   Inter: limpia y legible para textos
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ============================================
+   2. VARIABLES DE MARCA
+   Guardamos los colores y valores que más
+   usamos en un solo lugar. Si quieres cambiar
+   un color, solo lo cambias aquí y se aplica
+   en toda la página automáticamente.
+   ============================================ */
+:root {
+  /* Colores principales de Tatabro */
+  --color-vino:        #7B1E2A;  /* Rojo vino - color principal */
+  --color-vino-oscuro: #2D0A10;  /* Rojo muy oscuro - fondos */
+  --color-dorado:      #C8A415;  /* Dorado - acento y energía */
+  --color-dorado-claro:#E8C547;  /* Dorado claro - hover */
+  --color-negro:       #1A1A1A;  /* Negro profundo */
+  --color-hueso:       #F5F0E8;  /* Blanco hueso - textos */
+  --color-gris:        #6B6B6B;  /* Gris - textos secundarios */
+  --color-gris-claro:  #F0EDED;  /* Gris muy claro - fondos suaves */
+
+  /* Tipografía */
+  --fuente-titulo: 'Oswald', sans-serif;
+  --fuente-cuerpo: 'Inter', sans-serif;
+
+  /* Tamaños de fuente */
+  --texto-xs:   0.75rem;   /*  12px */
+  --texto-sm:   0.875rem;  /*  14px */
+  --texto-base: 1rem;      /*  16px */
+  --texto-lg:   1.125rem;  /*  18px */
+  --texto-xl:   1.25rem;   /*  20px */
+  --texto-2xl:  1.5rem;    /*  24px */
+  --texto-3xl:  1.875rem;  /*  30px */
+  --texto-4xl:  2.25rem;   /*  36px */
+  --texto-5xl:  3rem;      /*  48px */
+  --texto-6xl:  4rem;      /*  64px */
+
+  /* Espaciados */
+  --espacio-xs:  0.5rem;   /*  8px */
+  --espacio-sm:  1rem;     /* 16px */
+  --espacio-md:  1.5rem;   /* 24px */
+  --espacio-lg:  2rem;     /* 32px */
+  --espacio-xl:  3rem;     /* 48px */
+  --espacio-2xl: 5rem;     /* 80px */
+  --espacio-3xl: 8rem;     /* 128px */
+
+  /* Bordes y sombras */
+  --radio-sm:  4px;
+  --radio-md:  8px;
+  --radio-lg:  16px;
+  --sombra-sm: 0 2px 8px rgba(0,0,0,0.15);
+  --sombra-md: 0 4px 20px rgba(0,0,0,0.25);
+  --sombra-lg: 0 8px 40px rgba(0,0,0,0.35);
+
+  /* Transiciones */
+  --transicion: all 0.3s ease;
+}
+
+/* ============================================
+   3. RESET Y ESTILOS BASE
+   Elimina los estilos por defecto del navegador
+   para que todo se vea igual en Chrome, Firefox,
+   Safari, etc.
+   ============================================ */
+*, *::before, *::after {
+  /* Incluye padding y border en el ancho total */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Hace que el scroll entre secciones sea suave */
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-base);
+  color: var(--color-negro);
+  background-color: var(--color-hueso);
+  line-height: 1.6;
+  /* Evita scroll horizontal accidental */
+  overflow-x: hidden;
+}
+
+/* Elimina decoración de listas */
+ul { list-style: none; }
+
+/* Elimina subrayado de enlaces */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transicion);
+}
+
+/* Imágenes responsivas por defecto */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================
+   4. COMPONENTES REUTILIZABLES
+   Estilos que se usan en varias secciones
+   ============================================ */
+
+/* --- Encabezados de sección --- */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--espacio-xl);
+}
+
+.section-header h2 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-4xl);
+  font-weight: 700;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--espacio-xs);
+}
+
+.section-header p {
+  font-size: var(--texto-lg);
+  color: var(--color-gris);
+}
+
+/* --- Botones --- */
+.btn {
+  display: inline-block;
+  padding: 0.875rem 2rem;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transicion);
+}
+
+/* Botón principal - fondo dorado */
+.btn-primary {
+  background-color: var(--color-dorado);
+  color: var(--color-negro);
+  border-color: var(--color-dorado);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-dorado-claro);
+  border-color: var(--color-dorado-claro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+/* Botón secundario - solo borde */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-hueso);
+  border-color: var(--color-hueso);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-hueso);
+  color: var(--color-vino);
+  transform: translateY(-2px);
+}
+
+/* Botón ancho completo - para formularios */
+.btn-full {
+  width: 100%;
+  text-align: center;
+}
+
+/* ============================================
+   5. NAVEGACIÓN
+   ============================================ */
+#navbar {
+  /* Fija el menú arriba aunque hagas scroll */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-sm) var(--espacio-xl);
+
+  background-color: var(--color-vino-oscuro);
+  border-bottom: 2px solid var(--color-dorado);
+  box-shadow: var(--sombra-md);
+}
+
+/* Logo en el menú */
+.nav-logo a {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  color: var(--color-dorado);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.nav-logo a:hover {
+  color: var(--color-dorado-claro);
+}
+
+/* Lista del menú */
+.nav-menu {
+  display: flex;
+  gap: var(--espacio-lg);
+  align-items: center;
+}
+
+.nav-menu a {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  color: var(--color-hueso);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 4px;
+  /* Línea dorada que aparece al pasar el mouse */
+  border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+  color: var(--color-dorado);
+  border-bottom-color: var(--color-dorado);
+}
+
+/* Botón hamburguesa - oculto en escritorio */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--color-dorado);
+  transition: var(--transicion);
+}
+
+/* ============================================
+   6. HERO
+   ============================================ */
+#hero {
+  /* Empuja el contenido hacia abajo del navbar fijo */
+  margin-top: 70px;
+  min-height: 90vh;
+
+  display: flex;
+  align-items: center;
+
+  background-color: var(--color-vino-oscuro);
+  /* Elemento firma: diagonal dorada decorativa */
+  background-image:
+    linear-gradient(
+      135deg,
+      var(--color-vino-oscuro) 60%,
+      var(--color-vino) 60%
+    );
+  position: relative;
+  overflow: hidden;
+  padding: var(--espacio-3xl) var(--espacio-xl);
+}
+
+/* Línea dorada diagonal - elemento firma de Tatabro */
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: 15%;
+  width: 3px;
+  height: 120%;
+  background-color: var(--color-dorado);
+  transform: rotate(15deg);
+  opacity: 0.6;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: 18%;
+  width: 1px;
+  height: 120%;
+  background-color: var(--color-dorado);
+  transform: rotate(15deg);
+  opacity: 0.3;
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Etiqueta pequeña arriba del título */
+.hero-badge {
+  display: inline-block;
+  background-color: var(--color-dorado);
+  color: var(--color-negro);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radio-sm);
+  margin-bottom: var(--espacio-md);
+}
+
+.hero-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-6xl);
+  font-weight: 700;
+  color: var(--color-hueso);
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  margin-bottom: var(--espacio-sm);
+}
+
+/* La palabra "campeones" en dorado */
+.hero-highlight {
+  color: var(--color-dorado);
+}
+
+.hero-subtitle {
+  font-size: var(--texto-lg);
+  color: var(--color-hueso);
+  opacity: 0.85;
+  max-width: 550px;
+  margin-bottom: var(--espacio-lg);
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--espacio-sm);
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   7. QUIÉNES SOMOS
+   ============================================ */
+#about {
+  padding: var(--espacio-3xl) var(--espacio-xl);
+  background-color: var(--color-hueso);
+}
+
+.about-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  /* Dos columnas: texto y estadísticas */
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--espacio-2xl);
+  align-items: center;
+}
+
+.about-text h2 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-4xl);
+  font-weight: 700;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--espacio-md);
+  /* Línea dorada debajo del título */
+  padding-bottom: var(--espacio-sm);
+  border-bottom: 3px solid var(--color-dorado);
+}
+
+.about-text p {
+  color: var(--color-gris);
+  margin-bottom: var(--espacio-sm);
+  line-height: 1.8;
+  font-size: var(--texto-lg);
+}
+
+.about-text strong {
+  color: var(--color-vino);
+  font-weight: 600;
+}
+
+/* Tarjetas de estadísticas */
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.stat {
+  background-color: var(--color-vino);
+  color: var(--color-hueso);
+  padding: var(--espacio-md) var(--espacio-lg);
+  border-radius: var(--radio-md);
+  border-left: 4px solid var(--color-dorado);
+  box-shadow: var(--sombra-sm);
+}
+
+.stat h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-4xl);
+  font-weight: 700;
+  color: var(--color-dorado);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat p {
+  font-size: var(--texto-sm);
+  opacity: 0.9;
+}
+
+/* ============================================
+   8. PRODUCTOS
+   ============================================ */
+#products {
+  padding: var(--espacio-3xl) var(--espacio-xl);
+  background-color: var(--color-negro);
+}
+
+#products .section-header h2 {
+  color: var(--color-dorado);
+}
+
+#products .section-header p {
+  color: var(--color-hueso);
+  opacity: 0.7;
+}
+
+/* Botones de filtro */
+.products-filter {
+  display: flex;
+  justify-content: center;
+  gap: var(--espacio-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--espacio-xl);
+}
+
+.filter-btn {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--color-gris);
+  background: transparent;
+  color: var(--color-hueso);
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--color-dorado);
+  border-color: var(--color-dorado);
+  color: var(--color-negro);
+}
+
+/* Cuadrícula de productos */
+.products-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-md);
+}
+
+/* Tarjeta de producto */
+.product-card {
+  background-color: #242424;
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  border: 1px solid #333;
+  transition: var(--transicion);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-dorado);
+  box-shadow: 0 0 20px rgba(200, 164, 21, 0.2);
+}
+
+.product-image {
+  height: 180px;
+  background-color: var(--color-vino);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.product-info {
+  padding: var(--espacio-md);
+}
+
+.product-category {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-dorado);
+}
+
+.product-info h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  font-weight: 600;
+  color: var(--color-hueso);
+  margin: var(--espacio-xs) 0;
+  text-transform: uppercase;
+}
+
+.product-info p {
+  font-size: var(--texto-sm);
+  color: var(--color-gris);
+  margin-bottom: var(--espacio-md);
+  line-height: 1.6;
+}
+
+.product-coming-soon {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+/* ============================================
+   9. PROCESO
+   ============================================ */
+#process {
+  padding: var(--espacio-3xl) var(--espacio-xl);
+  background-color: var(--color-hueso);
+}
+
+.process-steps {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.process-step {
+  display: flex;
+  gap: var(--espacio-md);
+  align-items: flex-start;
+  padding: var(--espacio-md);
+  background-color: white;
+  border-radius: var(--radio-md);
+  border-left: 4px solid var(--color-dorado);
+  box-shadow: var(--sombra-sm);
+  transition: var(--transicion);
+}
+
+.process-step:hover {
+  transform: translateX(6px);
+  border-left-color: var(--color-vino);
+  box-shadow: var(--sombra-md);
+}
+
+.step-icon {
+  font-size: 2rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.step-content h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  font-weight: 600;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  margin-bottom: var(--espacio-xs);
+}
+
+.step-content p {
+  color: var(--color-gris);
+  line-height: 1.7;
+}
+
+/* ============================================
+   10. CLIENTES
+   ============================================ */
+#clients {
+  padding: var(--espacio-3xl) var(--espacio-xl);
+  background-color: var(--color-vino-oscuro);
+}
+
+#clients .section-header h2 {
+  color: var(--color-dorado);
+}
+
+#clients .section-header p {
+  color: var(--color-hueso);
+  opacity: 0.7;
+}
+
+/* Cliente destacado - Selección Colombia */
+.featured-client {
+  max-width: 800px;
+  margin: 0 auto var(--espacio-xl);
+  display: flex;
+  gap: var(--espacio-lg);
+  align-items: center;
+  background-color: rgba(200, 164, 21, 0.1);
+  border: 2px solid var(--color-dorado);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-lg);
+}
+
+.featured-client-icon {
+  font-size: 4rem;
+  min-width: 80px;
+  text-align: center;
+}
+
+.featured-label {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-dorado);
+  display: block;
+  margin-bottom: var(--espacio-xs);
+}
+
+.featured-client-info h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  color: var(--color-hueso);
+  text-transform: uppercase;
+  margin-bottom: var(--espacio-xs);
+}
+
+.featured-client-info p {
+  color: var(--color-hueso);
+  opacity: 0.8;
+  line-height: 1.7;
+}
+
+/* Grilla de clientes */
+.clients-grid {
+  max-width: 900px;
+  margin: 0 auto var(--espacio-xl);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-md);
+}
+
+.client-card {
+  background-color: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200, 164, 21, 0.3);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-md);
+  text-align: center;
+  transition: var(--transicion);
+}
+
+.client-card:hover {
+  background-color: rgba(200, 164, 21, 0.1);
+  border-color: var(--color-dorado);
+}
+
+.client-logo {
+  font-size: 3rem;
+  margin-bottom: var(--espacio-xs);
+}
+
+.client-name {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-hueso);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.clients-cta {
+  text-align: center;
+}
+
+.clients-cta p {
+  color: var(--color-hueso);
+  font-size: var(--texto-lg);
+  margin-bottom: var(--espacio-md);
+}
+
+/* ============================================
+   11. CONTACTO
+   ============================================ */
+#contact {
+  padding: var(--espacio-3xl) var(--espacio-xl);
+  background-color: var(--color-hueso);
+}
+
+.contact-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--espacio-2xl);
+  align-items: start;
+}
+
+.contact-item {
+  display: flex;
+  gap: var(--espacio-sm);
+  align-items: flex-start;
+  margin-bottom: var(--espacio-md);
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  min-width: 40px;
+}
+
+.contact-item h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.contact-item p {
+  color: var(--color-gris);
+}
+
+/* Redes sociales */
+.contact-social {
+  margin-top: var(--espacio-md);
+}
+
+.contact-social h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--espacio-sm);
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.social-link {
+  color: var(--color-gris);
+  font-size: var(--texto-base);
+  transition: var(--transicion);
+}
+
+.social-link:hover {
+  color: var(--color-vino);
+}
+
+/* Formulario */
+.contact-form {
+  background-color: white;
+  padding: var(--espacio-xl);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+}
+
+.form-group {
+  margin-bottom: var(--espacio-md);
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-vino);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--espacio-xs);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-base);
+  color: var(--color-negro);
+  background-color: var(--color-gris-claro);
+  border: 2px solid transparent;
+  border-radius: var(--radio-sm);
+  transition: var(--transicion);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-dorado);
+  background-color: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ============================================
+   12. FOOTER
+   ============================================ */
+#footer {
+  background-color: var(--color-vino-oscuro);
+  border-top: 3px solid var(--color-dorado);
+  padding: var(--espacio-2xl) var(--espacio-xl) var(--espacio-sm);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto var(--espacio-xl);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--espacio-xl);
+}
+
+.footer-logo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-3xl);
+  font-weight: 700;
+  color: var(--color-dorado);
+  letter-spacing: 3px;
+  margin-bottom: var(--espacio-sm);
+}
+
+.footer-brand p {
+  color: var(--color-hueso);
+  opacity: 0.7;
+  line-height: 1.7;
+  font-size: var(--texto-sm);
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-dorado);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--espacio-md);
+}
+
+.footer-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.footer-links a {
+  color: var(--color-hueso);
+  opacity: 0.7;
+  font-size: var(--texto-sm);
+  transition: var(--transicion);
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  color: var(--color-dorado);
+}
+
+.footer-contact p {
+  color: var(--color-hueso);
+  opacity: 0.7;
+  font-size: var(--texto-sm);
+  margin-bottom: var(--espacio-xs);
+}
+
+.footer-social {
+  display: flex;
+  gap: var(--espacio-sm);
+  margin-top: var(--espacio-sm);
+  font-size: var(--texto-xl);
+}
+
+.footer-social a:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: var(--espacio-md);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: var(--color-hueso);
+  opacity: 0.5;
+  font-size: var(--texto-sm);
+}
+
+/* ============================================
+   13. RESPONSIVO
+   Cuando la pantalla es más pequeña que 768px
+   (celulares y tablets) reorganizamos el layout
+   ============================================ */
+@media (max-width: 768px) {
+
+  /* Navegación mobile */
+  .nav-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-vino-oscuro);
+    flex-direction: column;
+    padding: var(--espacio-lg);
+    gap: var(--espacio-md);
+    border-bottom: 2px solid var(--color-dorado);
+  }
+
+  .nav-menu.open { display: flex; }
+  .nav-toggle { display: flex; }
+
+  /* Hero más pequeño en mobile */
+  .hero-title { font-size: var(--texto-4xl); }
+
+  /* Columnas se vuelven una sola */
+  .about-content,
+  .contact-content { grid-template-columns: 1fr; }
+
+  /* Productos en 2 columnas en tablet, 1 en móvil */
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-content { grid-template-columns: 1fr 1fr; }
+
+  .featured-client { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .products-grid,
+  .clients-grid { grid-template-columns: 1fr; }
+
+  .footer-content { grid-template-columns: 1fr; }
+
+  .hero-title { font-size: var(--texto-3xl); }
+
+  #navbar { padding: var(--espacio-sm); }
+} /* ============================================
+   ANIMACIONES DE SCROLL
+   Los elementos empiezan invisibles y
+   aparecen suavemente cuando son visibles
+   ============================================ */
+.product-card,
+.process-step,
+.stat,
+.client-card,
+.featured-client {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.product-card.visible,
+.process-step.visible,
+.stat.visible,
+.client-card.visible,
+.featured-client.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   MENSAJES DEL FORMULARIO
+   ============================================ */
+.form-mensaje {
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.form-mensaje--exito {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.form-mensaje--error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Animación del botón hamburguesa al abrirse */
+.nav-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+/* ============================================
+   BOTÓN FLOTANTE WHATSAPP
+   ============================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  transition: var(--transicion);
+}
+
+.whatsapp-float svg {
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+}
+
+/* Pulso animado para llamar la atención */
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #25D366;
+  animation: pulso 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulso {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(1.4); opacity: 0;   }
+  100% { transform: scale(1.4); opacity: 0;   }
+}

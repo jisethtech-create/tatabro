@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!-- 
+  PROYECTO: Página web oficial - Uniformes de Fútbol Americano
+  EMPRESA: [nombre de tu empresa aquí]
+  AUTORA: [tu nombre]
+  FECHA DE INICIO: junio 2026
+  DESCRIPCIÓN: Sitio web para mostrar y vender productos de la empresa.
+  
+  PRODUCTOS ACTUALES:
+  - Uniformes de fútbol americano
+  - Ropa para fans
+  - Parches personalizados
+  
+  PRODUCTOS FUTUROS: (se agregarán como nuevas secciones)
+  - Accesorios
+  - Equipamiento
+  
+  ESTRUCTURA DE ARCHIVOS:
+  - index.html   → página principal
+  - css/         → estilos visuales
+  - js/          → interactividad
+  - img/         → imágenes y recursos gráficos
+-->
+
+<html lang="es">
+
+  <head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <!-- Le dice al navegador cómo manejar el tamaño en celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Lo que aparece en la pestaña del navegador -->
+    <title>Uniformes de Fútbol Americano | Fabricantes en Suramérica</title>
+    <!-- Conexión con el archivo de estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+
+  <body>
+    <!-- 
+      SECCIONES DE LA PÁGINA (se irán construyendo una por una):
+      1. nav      → Menú de navegación
+      2. #hero    → Portada principal
+      3. #about   → Quiénes somos
+      4. #products → Catálogo de productos
+      5. #process → Proceso de fabricación
+      6. #clients → Equipos y clientes
+      7. #contact → Formulario de contacto
+      8. footer   → Pie de página
+    -->
+
+    <!-- ========== NAVEGACIÓN ========== -->
+     <!-- ========== BANNER DE DESCUENTO ========== -->
+<!--
+  Este banner aparece automáticamente cuando
+  alguien llega por un QR con código de descuento
+  También se puede activar manualmente
+  JavaScript lo controla en main.js
+-->
+<div class="descuento-banner" id="descuentoBanner">
+
+  <div class="descuento-content">
+
+    <span class="descuento-emoji">🏈</span>
+
+    <div class="descuento-texto">
+      <strong id="descuentoTitulo">¡Oferta especial para ti!</strong>
+      <span id="descuentoMensaje">Usa el código y obtén tu descuento exclusivo</span>
+    </div>
+
+    <div class="descuento-codigo-wrapper">
+      <span class="descuento-label">Tu código:</span>
+      <!-- 
+        El código se rellena automáticamente
+        con JavaScript según la URL del QR
+      -->
+      <span class="descuento-codigo" id="descuentoCodigo">TATABRO10</span>
+    </div>
+
+    <!-- Botón para cerrar el banner -->
+    <button class="descuento-cerrar" id="descuentoCerrar" aria-label="Cerrar">✕</button>
+
+  </div>
+
+</div>
+<nav id="navbar">
+
+  <!-- Logo de la empresa -->
+  <div class="nav-logo">
+    <a href="#hero">TATABRO</a>
+  </div>
+
+  <!-- 
+    Menú principal
+    Cada <a href="#seccion"> lleva al usuario a esa sección
+    de la misma página sin recargarla
+  -->
+  <ul class="nav-menu">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#products">Productos</a></li>
+    <li><a href="#process">Proceso</a></li>
+    <li><a href="#clients">Clientes</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+
+  <!-- 
+    Botón hamburguesa (las 3 rayitas) para celular
+    Solo se verá en pantallas pequeñas - lo activamos en Fase 4
+  -->
+  <button class="nav-toggle" aria-label="Abrir menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</nav>
+
+    <!-- ========== HERO / PORTADA ========== -->
+<section id="hero">
+
+  <div class="hero-content">
+
+    <!-- Etiqueta pequeña arriba del título -->
+    <span class="hero-badge">🏈 Fabricantes en Colombia.</span>
+
+    <!-- Título principal - lo más importante de la página -->
+    <h1 class="hero-title">
+      Uniformes que definen <br>
+      <span class="hero-highlight">campeones</span>
+    </h1>
+
+    <!-- Descripción corta -->
+    <p class="hero-subtitle">
+      Fabricamos uniformes de fútbol americano, ropa para fans 
+      y accesorios personalizados con calidad de selección nacional. 
+      Hechos y usados en Colombia.
+    </p>
+
+    <!-- Botones de acción -->
+    <div class="hero-buttons">
+
+      <!-- Botón principal -->
+      <a href="#products" class="btn btn-primary">
+        Ver productos
+      </a>
+
+      <!-- Botón secundario -->
+      <a href="#contact" class="btn btn-secondary">
+        Solicitar cotización
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- 
+    Imagen de fondo del hero
+    La imagen real se agrega en CSS en la Fase 3
+    Por ahora este div reserva el espacio visual
+  -->
+  <div class="hero-image">
+    <!-- Espacio para imagen o video de fondo -->
+  </div>
+
+</section>
+<!-- ========== QUIÉNES SOMOS ========== -->
+<section id="about">
+
+  <div class="about-content">
+
+    <div class="about-text">
+
+      <!-- Título de la sección -->
+      <h2>De familia a campeones</h2>
+
+      <!-- Párrafo 1: el origen -->
+      <p>
+        Tatabro nació del talento y sacrificio de una madre modista 
+        que desde niña usó su aguja e hilo para sostener a su familia. 
+        Ese mismo amor por la confección es el que hoy vive en cada 
+        uniforme que fabricamos.
+      </p>
+
+      <!-- Párrafo 2: la transformación -->
+      <p>
+        Con el tiempo, sus hijos tomaron ese legado, invirtieron en 
+        maquinaria, se capacitaron y transformaron un oficio familiar 
+        en una empresa. Hace más de 5 años comenzamos a fabricar 
+        uniformes de fútbol americano para equipos de toda Colombia.
+      </p>
+
+      <!-- Párrafo 3: hoy -->
+      <p>
+        Hoy somos los <strong>únicos fabricantes de uniformes de 
+        fútbol americano en Suramérica</strong>, con la confianza 
+        de la Selección Colombia como uno de nuestros clientes.
+      </p>
+
+    </div>
+
+    <!-- 
+      Datos impactantes de la empresa
+    -->
+    <div class="about-stats">
+
+      <div class="stat">
+        <h3>+5</h3>
+        <p>Años fabricando uniformes de calidad</p>
+      </div>
+
+      <div class="stat">
+        <h3>+2</h3>
+        <p>Años de vida promedio por uniforme</p>
+      </div>
+
+      <div class="stat">
+        <h3>#1</h3>
+        <p>Únicos fabricantes en Suramérica</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+   <!-- ========== PRODUCTOS ========== -->
+<section id="products">
+
+  <div class="section-header">
+    <h2>Nuestros productos</h2>
+    <p>Calidad de selección nacional en cada costura</p>
+  </div>
+
+  <!-- 
+    Filtros de categoría
+    En Fase 4 con JavaScript estos botones van a filtrar
+    los productos por categoría sin recargar la página
+  -->
+  <div class="products-filter">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="uniformes">Uniformes</button>
+    <button class="filter-btn" data-filter="fans">Ropa para fans</button>
+    <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+  </div>
+
+  <!-- Cuadrícula de productos -->
+  <div class="products-grid">
+
+    <!-- TARJETA 1 -->
+    <div class="product-card" data-category="uniformes">
+      <div class="product-image">
+        <!-- Imagen del producto - se agrega en Fase 3 -->
+        <span class="product-icon">🏈</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Uniformes</span>
+        <h3>Uniforme completo</h3>
+        <p>Jersey y pantalón personalizados con los colores 
+        y logo de tu equipo. Promedio de vida: 2 años.</p>
+        <a href="#contact" class="btn btn-primary">Cotizar</a>
+      </div>
+    </div>
+
+    <!-- TARJETA 2 -->
+    <div class="product-card" data-category="uniformes">
+      <div class="product-image">
+        <span class="product-icon">👕</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Uniformes</span>
+        <h3>Jersey personalizado</h3>
+        <p>Jersey individual con nombre, número y colores 
+        del equipo. Telas de alta resistencia.</p>
+        <a href="#contact" class="btn btn-primary">Cotizar</a>
+      </div>
+    </div>
+
+    <!-- TARJETA 3 -->
+    <div class="product-card" data-category="fans">
+      <div class="product-image">
+        <span class="product-icon">🧢</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Ropa para fans</span>
+        <h3>Camiseta de fan</h3>
+        <p>Apoya a tu equipo favorito con camisetas 
+        oficiales de alta calidad.</p>
+        <a href="#contact" class="btn btn-primary">Cotizar</a>
+      </div>
+    </div>
+
+    <!-- TARJETA 4 -->
+    <div class="product-card" data-category="accesorios">
+      <div class="product-image">
+        <span class="product-icon">🎒</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Accesorios</span>
+        <h3>Tula para casco</h3>
+        <p>Bolso resistente y acolchado diseñado 
+        especialmente para transportar y proteger tu casco.</p>
+        <a href="#contact" class="btn btn-primary">Cotizar</a>
+      </div>
+    </div>
+
+    <!-- TARJETA 5 -->
+    <div class="product-card" data-category="accesorios">
+      <div class="product-image">
+        <span class="product-icon">🔑</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Accesorios</span>
+        <h3>Parches personalizados</h3>
+        <p>Parches bordados con el logo o nombre 
+        de tu equipo. Perfectos para uniformes y ropa.</p>
+        <a href="#contact" class="btn btn-primary">Cotizar</a>
+      </div>
+    </div>
+
+    <!-- 
+      TARJETA FUTURA
+      Cuando agregues nuevos productos, simplemente copias
+      una tarjeta y cambias el contenido
+    -->
+    <div class="product-card product-coming-soon" data-category="accesorios">
+      <div class="product-image">
+        <span class="product-icon">✨</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Próximamente</span>
+        <h3>Llaveros personalizados</h3>
+        <p>Llaveros con el logo de tu equipo. 
+        Muy pronto disponibles.</p>
+        <a href="#contact" class="btn btn-secondary">Notificarme</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+   
+    <!-- ========== CONTACTO ========== -->
+<section id="contact">
+
+  <div class="section-header">
+    <h2>Hablemos</h2>
+    <p>Cuéntanos sobre tu equipo y te enviamos una cotización</p>
+  </div>
+
+  <div class="contact-content">
+
+    <!-- Columna izquierda: información de contacto -->
+    <div class="contact-info">
+
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <h3>Ubicación</h3>
+          <p>Colombia </p> <!-- Enviamos a toda Suramérica -->
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <div>
+          <h3>WhatsApp</h3>
+          <!-- Reemplaza con tu número real -->
+          <p>+57 3137623473</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div>
+          <h3>Correo</h3>
+          <!-- Reemplaza con tu correo real -->
+          <p>mandresgo@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">⏰</span>
+        <div>
+          <h3>Horario</h3>
+          <p>Lunes a viernes — 8am a 6pm</p>
+        </div>
+      </div>
+
+      <!-- 
+        Redes sociales
+        Los enlaces # los reemplazamos con las URLs
+        reales de tus redes en la Fase 3
+      -->
+      <div class="contact-social">
+        <h3>Síguenos</h3>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📸 Instagram</a>
+          <a href="#" class="social-link" aria-label="Facebook">👥 Facebook</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Columna derecha: formulario -->
+    <form class="contact-form" id="contactForm">
+
+      <!-- 
+        Nota: En Fase 4 con JavaScript vamos a hacer
+        que este formulario envíe los datos de verdad
+      -->
+
+      <div class="form-group">
+        <label for="name">Nombre completo *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          placeholder="Tu nombre"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico *</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="tucorreo@ejemplo.com"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="phone">WhatsApp / Teléfono</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="+57 300 000 0000"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="team">Nombre del equipo</label>
+        <input 
+          type="text" 
+          id="team" 
+          name="team" 
+          placeholder="Nombre de tu equipo"
+        >
+      </div>
+
+      <!-- 
+        Select: lista desplegable
+        El usuario elige qué producto le interesa
+      -->
+      <div class="form-group">
+        <label for="product">Producto de interés *</label>
+        <select id="product" name="product" required>
+          <option value="">Selecciona un producto</option>
+          <option value="uniforme-completo">Uniforme completo</option>
+          <option value="jersey">Jersey personalizado</option>
+          <option value="fans">Ropa para fans</option>
+          <option value="parches">Parches personalizados</option>
+          <option value="accesorios">Accesorios</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Cuéntanos más *</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          placeholder="Cantidad de uniformes, colores, fecha que necesitas..."
+          rows="4"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        Enviar solicitud 🏈
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+<footer id="footer">
+
+  <div class="footer-content">
+
+    <!-- Columna 1: marca -->
+    <div class="footer-brand">
+      <h3 class="footer-logo">TATABRO</h3>
+      <p>
+        Únicos fabricantes de uniformes de fútbol 
+        americano en Suramérica. Hechos con amor, 
+        tradición y calidad de selección nacional.
+      </p>
+    </div>
+
+    <!-- Columna 2: navegación rápida -->
+    <div class="footer-links">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#products">Productos</a></li>
+        <li><a href="#process">Proceso</a></li>
+        <li><a href="#clients">Clientes</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Columna 3: productos -->
+    <div class="footer-links">
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#products">Uniformes completos</a></li>
+        <li><a href="#products">Jerseys personalizados</a></li>
+        <li><a href="#products">Ropa para fans</a></li>
+        <li><a href="#products">Parches personalizados</a></li>
+        <li><a href="#products">Accesorios</a></li>
+      </ul>
+    </div>
+
+    <!-- Columna 4: contacto rápido -->
+    <div class="footer-contact">
+      <h4>Contacto</h4>
+      <p>📱 +57 3137623473</p>
+      <p>📧 mandresgo@gmail.com</p>
+      <p>📍 Colombia</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Facebook">👥</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 
+    Línea de copyright
+    El © es el símbolo de copyright en HTML
+  -->
+  <div class="footer-bottom">
+    <p>
+      © 2026 Tatabro. Todos los derechos reservados. 
+      Hecho con 🧵 y amor en Colombia.
+    </p>
+  </div>
+
+</footer>
+
+    <!-- Conexión con el archivo JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- ========== BOTÓN FLOTANTE WHATSAPP ========== -->
+<!-- 
+  El número debe tener código de país sin el +
+  Colombia = 57, entonces sería 573XXXXXXXXX
+  Reemplaza 573000000000 con tu número real
+-->
+<a 
+  href="https://wa.me/573000000000?text=Hola%20Tatabro!%20Vi%20su%20página%20y%20me%20interesa%20cotizar%20un%20producto%20🏈" 
+  class="whatsapp-float"
+  target="_blank"
+  aria-label="Contactar por WhatsApp"
+>
+  <!-- Ícono de WhatsApp en SVG - no necesita imágenes externas -->
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.528 5.855L.057 23.635a.75.75 0 0 0 .92.92l5.854-1.47A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.359l-.355-.212-3.478.873.888-3.396-.232-.368A9.725 9.725 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+  </svg>
+</a>
+  </body>
+
+</html>
